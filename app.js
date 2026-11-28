@@ -214,7 +214,9 @@
         if(existing){if(x.coop){existing.coop=true;if(x.onlineCoop){existing.onlineCoop=true;existing.description=(existing.description||"")+" · Online co-op also supported.";}}}
         else {const copy={...x};merged.push(copy);knownNames.set(key,copy);}
       });
-      return merged.map(x=>({...x,image:(!x.image||/^https:\/\/shared\.fastly\.steamstatic\.com\/store_item_assets\/steam\/apps\/|^https:\/\/gmedia\.playstation\.com\/is\/image\/SIEPDC\//.test(x.image))?(coverFor(x.name,x.platform)||x.image):x.image})).filter(x=>!!x.image);
+      const cleaned=merged.map(x=>({...x,image:(!x.image||/^https:\/\/shared\.fastly\.steamstatic\.com\/store_item_assets\/steam\/apps\/|^https:\/\/gmedia\.playstation\.com\/is\/image\/SIEPDC\//.test(x.image))?(coverFor(x.name,x.platform)||x.image):x.image})).filter(x=>!!x.image);
+      localStorage.setItem(KEY,JSON.stringify(cleaned));
+      return cleaned;
     } catch {localStorage.setItem(KEY,JSON.stringify(initialCatalog));return initialCatalog;}
   }
   function save(){ localStorage.setItem(KEY,JSON.stringify(games)); render(); }
