@@ -64,6 +64,30 @@
     "Vampire Survivors":1794680,"Nobody Saves the World":1432050,"PlateUp!":1599600,
     "Ship of Fools":1803900,"Ember Knights":1135230,"The Binding of Isaac: Rebirth":250900,"A Hat in Time":253230,"Farm Together":673950,"Brotato":1942280,"Goat Simulator 3":850190
   });
+  // Additional Steam artwork IDs for titles that previously fell back to the XH007 placeholder.
+  Object.assign(coverIds,{
+    "Minecraft Dungeons":1672970,"Warframe":230410,"Destiny 2":1085660,
+    "No Man's Sky":275850,"ARK: Survival Evolved":346110,"Conan Exiles":440900,
+    "Path of Exile":238960,"The Elder Scrolls Online":306130,"Risk of Rain 2":632360,
+    "Dead Island 2":934700,"Fallout 76":1151340,"Genshin Impact":0,
+    "World War Z":699130,"World War Z: Aftermath":699130,"Back 4 Blood":924970,
+    "Aliens: Fireteam Elite":1549970,"Payday 2: Crimewave Edition":218620,"Payday 3":1272080,
+    "Sniper Elite 4":312660,"Sniper Elite 5":1029690,"Generation Zero":704270,
+    "Dying Light":239140,"Dying Light 2 Stay Human":534380,"Outriders":680420,
+    "Deep Rock Galactic":548430,"The First Descendant":2074920,"V Rising":1604030,
+    "Abiotic Factor":427410,"Monster Hunter Wilds":2246340,"Elden Ring Nightreign":2622380,
+    "Final Fantasy XIV":39210,"The Division 2":2221490,"Tom Clancy's The Division 2":2221490,
+    "Ghost Recon Wildlands":460930,"Ghost Recon Breakpoint":2231380,"Far Cry 6":2369390,
+    "Far Cry 5":552520,"The Forest":242760,"Dauntless":331370,
+    "Remnant: From the Ashes":617290,"The Witcher 3: Wild Hunt":292030,
+    "Borderlands: The Handsome Collection":397540,"Diablo III: Eternal Collection":0,
+    "Minecraft":0,"LEGO Marvel Super Heroes 2":0,"LEGO Star Wars: The Skywalker Saga":920210,
+    "LEGO DC Super-Villains":829110,"LEGO Jurassic World":352400,
+    "Scott Pilgrim vs. The World: The Game":2215260,"Rayman Origins":207490,
+    "Cat Quest III":2305840,"Cat Quest II":914710,"Wobbly Life":1211020,
+    "Overcooked! All You Can Eat":1243830,"PlateUp!":1599600,"Ship of Fools":1803900,
+    "Goat Simulator 3":850190,"Split Fiction":2001120,"Tiny Tina's Wonderlands":1286680
+  });
   const expansionGames = [
     ...[
       ["Bloodborne","Action"],["Sekiro: Shadows Die Twice","Action"],["Dark Souls III","Action"],["Elden Ring","Action"],
