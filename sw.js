@@ -25,7 +25,7 @@ self.addEventListener("activate", event => {
   );
 });
 
-async function trimImageCache(cache, limit = 180) {
+async function trimImageCache(cache, limit = 400) {
   const keys = await cache.keys();
   if (keys.length > limit) {
     await Promise.all(keys.slice(0, keys.length - limit).map(key => cache.delete(key)));
@@ -95,4 +95,27 @@ self.addEventListener("fetch", event => {
 
 self.addEventListener("message", event => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();
+  if (event.data && event.data.type === "CACHE_IMAGES" && Array.isArray(event.data.urls)) {
+    event.waitUntil((async () => {
+      const cache = await caches.open(IMAGES);
+      const urls = [...new Set(event.data.urls.filter(url => typeof url === "string" && /^https?:\\/\\//i.test(url)))];
+      let saved = 0;
+      for (const url of urls) {
+        try {
+          if (!await cache.match(url)) {
+            const response = await fetch(url, { mode: "no-cors" });
+            if (response && (response.ok || response.type === "opaque")) {
+              await cache.put(url, response);
+              saved++;
+            }
+          } else {
+            saved++;
+          }
+        } catch {}
+        if (saved % 5 === 0) event.source && event.source.postMessage({ type: "CACHE_IMAGES_PROGRESS", saved, total: urls.length });
+      }
+      await trimImageCache(cache, 400);
+      event.source && event.source.postMessage({ type: "CACHE_IMAGES_DONE", saved, total: urls.length });
+    })());
+  }
 });
