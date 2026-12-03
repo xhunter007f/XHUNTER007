@@ -98,7 +98,7 @@ self.addEventListener("message", event => {
   if (event.data && event.data.type === "CACHE_IMAGES" && Array.isArray(event.data.urls)) {
     event.waitUntil((async () => {
       const cache = await caches.open(IMAGES);
-      const urls = [...new Set(event.data.urls.filter(url => typeof url === "string" && /^https?:\\/\\//i.test(url)))];
+      const urls = [...new Set(event.data.urls.filter(url => typeof url === "string" && /^https?:\/\//i.test(url)))];
       let saved = 0;
       for (const url of urls) {
         try {
