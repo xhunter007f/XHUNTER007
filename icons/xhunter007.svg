@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090812"/><stop offset="1" stop-color="#21112f"/></linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#31e5ff"/><stop offset="1" stop-color="#f34fa9"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="18" y="18" width="476" height="476" rx="98" fill="none" stroke="url(#neon)" stroke-width="8" opacity=".8"/>
+  <path d="M145 125h82l140 262h-82z" fill="url(#neon)" filter="url(#glow)"/>
+  <path d="M367 125h-82L145 387h82z" fill="#f8f4ff" opacity=".95"/>
+  <text x="256" y="455" font-family="Arial,sans-serif" font-size="48" font-weight="900" text-anchor="middle" fill="#42dcff" letter-spacing="8">007</text>
+</svg>
