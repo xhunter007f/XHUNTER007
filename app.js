@@ -192,13 +192,14 @@
   ];
 
   const initialCatalog=[...starterGames,...expansionGames,...coopGames,...onlineCoopGames];
-  // Only keep games with an available cover URL; preserve user-supplied custom covers.
-  const catalogWithCovers=initialCatalog.filter(x=>!!x.image);
   const coverFor = (name,platform) => coverOverrides[`${name}|${platform}`] || coverOverrides[name] || coverUrl(coverIds[name]) || "";
+  // Assign cover URLs before building the initial catalog; otherwise every game is filtered out.
   expansionGames.forEach(x=>{x.image=coverFor(x.name,x.platform);});
   starterGames.forEach(x=>{x.image=coverFor(x.name,x.platform);});
   coopGames.forEach(x=>{x.image=coverFor(x.name,x.platform);});
   onlineCoopGames.forEach(x=>{x.image=coverFor(x.name,x.platform);});
+  // Only keep games with an available cover URL; preserve user-supplied custom covers.
+  const catalogWithCovers=initialCatalog.filter(x=>!!x.image);
   let games = loadGames();
   function loadGames(){
     try {
