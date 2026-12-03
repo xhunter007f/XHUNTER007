@@ -20,10 +20,16 @@
   install.textContent = "تثبيت التطبيق";
   install.hidden = true;
   install.setAttribute("aria-label", "تثبيت تطبيق XHUNTER007");
+  const covers = document.createElement("button");
+  covers.className = "pwa-install";
+  covers.type = "button";
+  covers.textContent = "حفظ الأغلفة دون إنترنت";
+  covers.hidden = !document.querySelector("#gamesGrid");
+  covers.setAttribute("aria-label", "حفظ جميع أغلفة الألعاب للعمل دون إنترنت");
   const state = document.createElement("span");
   state.className = "pwa-state";
   state.setAttribute("role", "status");
-  tools.append(install, state);
+  tools.append(install, covers, state);
   if (nav) nav.append(tools);
 
   let installPrompt = null;
@@ -39,6 +45,36 @@
   };
   refreshState();
   window.addEventListener("online", refreshState);
+  navigator.serviceWorker?.addEventListener("message", event => {
+    const data = event.data || {};
+    if (data.type === "CACHE_IMAGES_PROGRESS") state.textContent = "حفظ الأغلفة: " + data.saved + " / " + data.total;
+    if (data.type === "CACHE_IMAGES_DONE") state.textContent = "تم حفظ " + data.saved + " غلاف للعمل دون إنترنت";
+  });
+  covers.addEventListener("click", async () => {
+    if (!navigator.onLine) {
+      state.textContent = "اتصل بالإنترنت أولاً لحفظ الأغلفة";
+      return;
+    }
+    let games = [];
+    try { games = JSON.parse(localStorage.getItem("xhunter007_games_v1") || "[]"); } catch {}
+    const urls = [...new Set(games.map(game => game && game.image).filter(url => typeof url === "string" && /^https?:\\/\\//i.test(url)))];
+    if (!urls.length) {
+      state.textContent = "لا توجد أغلفة بروابط قابلة للحفظ";
+      return;
+    }
+    try {
+      const registration = await navigator.serviceWorker.ready;
+      const worker = navigator.serviceWorker.controller || registration.active;
+      if (!worker) throw new Error("No active service worker");
+      covers.disabled = true;
+      state.textContent = "جارٍ حفظ " + urls.length + " غلاف...";
+      worker.postMessage({ type: "CACHE_IMAGES", urls });
+    } catch {
+      state.textContent = "افتح الموقع مرة أخرى ثم حاول حفظ الأغلفة";
+    } finally {
+      covers.disabled = false;
+    }
+  });
   window.addEventListener("offline", refreshState);
   window.matchMedia("(display-mode: standalone)").addEventListener?.("change", refreshState);
 
