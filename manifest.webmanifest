@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "XHUNTER007 Gaming Hub",
+  "short_name": "XHUNTER007",
+  "description": "مكتبة ألعاب Hunter الشخصية لألعاب PS4 وPS5",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090812",
+  "theme_color": "#120d1d",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "./icons/xhunter007.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
