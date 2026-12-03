@@ -18,7 +18,7 @@
   install.className = "pwa-install";
   install.type = "button";
   install.textContent = "تثبيت التطبيق";
-  install.hidden = true;
+  install.hidden = false;
   install.setAttribute("aria-label", "تثبيت تطبيق XHUNTER007");
   const covers = document.createElement("button");
   covers.className = "pwa-install";
