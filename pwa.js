@@ -57,7 +57,7 @@
     }
     let games = [];
     try { games = JSON.parse(localStorage.getItem("xhunter007_games_v1") || "[]"); } catch {}
-    const urls = [...new Set(games.map(game => game && game.image).filter(url => typeof url === "string" && /^https?:\\/\\//i.test(url)))];
+    const urls = [...new Set(games.map(game => game && game.image).filter(url => typeof url === "string" && /^https?:\/\//i.test(url)))];
     if (!urls.length) {
       state.textContent = "لا توجد أغلفة بروابط قابلة للحفظ";
       return;
